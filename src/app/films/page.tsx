@@ -2,7 +2,7 @@ import { FilmsView } from "@/views/films";
 
 export const metadata = {
   title: "Films",
-  description: "Generative AI filmmaking projects by Asad Jehan Zeb — The Boring Studio.",
+  description: "Generative AI films by Asad Jehan Zeb, including The Glass Run and The Boring Studio.",
 };
 
 export default function Films() {

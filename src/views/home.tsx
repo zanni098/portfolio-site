@@ -3,46 +3,14 @@
 import Link from "next/link";
 import { Inview } from "@/components/animation/springs/in-view";
 import { VideoHero } from "@/components/ui/VideoHero";
+import { featuredProjects } from "@/data/projects";
+import { portfolioMetrics } from "@/data/portfolio";
 
 /**
  * The site's existing claims. Rendered statically with tabular numerals — the
- * outgoing scroll counter set state inside a ref callback (so it never actually
- * detected the viewport) and its suffix regex printed `$47K` as `47$K`.
+ * The site's public figures stay static and legible instead of relying on a
+ * scroll counter that previously reordered currency and suffix characters.
  */
-const ledger = [
-  { label: "Shipped projects", value: "11+" },
-  { label: "Combined OSS stars", value: "425K+" },
-  { label: "Revenue led", value: "$47K" },
-  { label: "Public repos", value: "32+" },
-] as const;
-
-const selectedWork = [
-  {
-    ordinal: "01",
-    title: "DuckTap",
-    description:
-      "A CLI factory for AI agents. Turns any OpenAPI surface into agent-native CLIs, MCP servers, and skills. Published on PyPI.",
-    tech: ["Python", "MCP", "CLI", "OpenAPI"],
-    github: "https://github.com/zanni098/DuckTap",
-  },
-  {
-    ordinal: "02",
-    title: "Anomalithic",
-    description:
-      "A model-agnostic agent runtime — MCP, skills, hooks, multi-agent orchestration, and memory that survives the session.",
-    tech: ["TypeScript", "Runtime", "MCP", "Agents"],
-    github: "https://github.com/zanni098/Anomalithic",
-  },
-  {
-    ordinal: "03",
-    title: "BirdEye",
-    description:
-      "Local-first mission control and MCP gateway for every agent harness on the machine. One hub, one memory graph.",
-    tech: ["TypeScript", "Dashboard", "MCP", "CLI"],
-    github: "https://github.com/zanni098/BirdEye",
-  },
-] as const;
-
 const reveal = { tension: 120, friction: 26 };
 
 /**
@@ -79,7 +47,7 @@ export function HomeView() {
           config={reveal}
           className="eyebrow mb-6 text-foreground-muted"
         >
-          Full-stack AI engineer · Islamabad, PK
+          Agentic engineer & filmmaker · Islamabad, Pakistan
         </Inview>
 
         <Inview
@@ -103,9 +71,18 @@ export function HomeView() {
           config={reveal}
           className="mt-8 max-w-lg text-base leading-relaxed text-foreground-secondary md:text-lg"
         >
-          Agent runtimes, developer tooling, and generative filmmaking. Founder
-          of Symbiothus.
+          I build agent systems and developer tools, ship useful products, and
+          make short films with generative AI. Founder of Symbiothus.
         </Inview>
+
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link href="/projects" className="btn-primary">
+            Explore my work
+          </Link>
+          <Link href="/contact" className="btn-ghost">
+            Start a project
+          </Link>
+        </div>
       </VideoHero>
 
       {/* ─────────────── LEDGER ───────────────
@@ -115,7 +92,7 @@ export function HomeView() {
         className="blueprint border-b border-border"
       >
         <ul className="mx-auto grid max-w-content grid-cols-2 px-[var(--page-gutter)] md:grid-cols-4">
-          {ledger.map((entry) => (
+          {portfolioMetrics.map((entry) => (
             <li key={entry.label} className={LEDGER_CELL}>
               <p className="display text-[length:var(--text-stat)] tabular-nums">
                 {entry.value}
@@ -142,16 +119,17 @@ export function HomeView() {
               <span className="eyebrow-ord">01</span> · Selected work
             </p>
             <h2 className="display text-[length:var(--text-heading)]">
-              Three of eleven.
+              Tools, products, and films.
             </h2>
             <p className="mt-5 leading-relaxed text-foreground-muted">
-              Agent tooling and developer infrastructure, mostly public. The
-              full index lives on the projects page.
+              Agent infrastructure, a community product, deep research, and a
+              one-take AI film. Each project starts with a clear problem and
+              ends with something people can use or watch.
             </p>
           </Inview>
 
           <ol className="mt-16 border-t border-border">
-            {selectedWork.map((project, index) => (
+            {featuredProjects.map((project, index) => (
               <Inview
                 key={project.title}
                 tag="li"
@@ -166,7 +144,7 @@ export function HomeView() {
                   <div>
                     <h3 className="display flex flex-wrap items-baseline gap-x-4 text-[length:var(--text-heading)]">
                       <span className="eyebrow eyebrow-ord">
-                        {project.ordinal}
+                        {String(index + 1).padStart(2, "0")}
                       </span>
                       <span>{project.title}</span>
                     </h3>
@@ -185,19 +163,21 @@ export function HomeView() {
                     </p>
                     <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3">
                       <Link
-                        href="/projects"
+                        href={`/projects#${project.slug}`}
                         className="whitespace-nowrap text-sm font-medium text-brand transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-brand-hover"
                       >
-                        Read the overview
+                        Project details
                       </Link>
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="eyebrow whitespace-nowrap transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-foreground"
-                      >
-                        Source
-                      </a>
+                      {project.links[0] && (
+                        <a
+                          href={project.links[0].href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="eyebrow whitespace-nowrap transition-colors duration-[var(--duration-fast)] ease-entrance hover:text-foreground"
+                        >
+                          {project.links[0].label}
+                        </a>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -207,7 +187,7 @@ export function HomeView() {
 
           <div className="mt-14">
             <Link href="/projects" className="btn-ghost">
-              See all eleven projects
+              Explore all projects and experiments
             </Link>
           </div>
         </div>
@@ -232,7 +212,7 @@ export function HomeView() {
             </h2>
             <p className="mt-6 max-w-lg leading-relaxed text-foreground-muted">
               Contributor to promptfoo, OpenClaw, and OpenClaude. Author of
-              DuckTap, BirdEye, and Anomalithic — 425K+ combined stars across
+              DuckTap, BirdEye, and Anomalithic — 450K+ stars across
               the projects worked on.
             </p>
             <div className="mt-10">

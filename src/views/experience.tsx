@@ -29,15 +29,15 @@ const experiences = [
     ],
   },
   {
-    company: "Contra (Freelance)",
-    role: "Web Developer & AI Automation Specialist",
+    company: "Independent (Contra)",
+    role: "Agentic Engineer & Filmmaker",
     period: "2025 — Present",
-    description: "Freelance work as 'Jolly Roger' on Contra, delivering end-to-end web development, AI agent automation, and creative AI video projects.",
+    description: "Independent work for creators, coaches, and teams across AI engineering, email and process automation, product development, and generative filmmaking.",
     highlights: [
-      "Built AI chatbots and automation workflows",
-      "Delivered full-stack web platforms with AI integration",
-      "Created AI video content for commercial clients",
-      "Available for websites, AI agents, custom software, and AI video",
+      "Built The Museum of Ordinary Objects, a public gallery with user-managed collections",
+      "Created The Glass Run, a 30-second AI film made in CapCut Video Studio with Seedance 2.5",
+      "Offer AI engineering and email automation for creators, coaches, and teams",
+      "Available for agent systems, web products, workflow automation, and AI film",
     ],
   },
   {
