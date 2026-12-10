@@ -25,12 +25,12 @@ export function Footer() {
         </p>
 
         <p className="display max-w-[18ch] text-[length:var(--text-display-s)]">
-          Agent tooling, <span className="verb">built</span> in the open.
+          Systems for agents. Stories made with AI.
         </p>
 
         <p className="mt-8 max-w-md text-base leading-relaxed text-foreground-muted">
-          Founder of Symbiothus. Writing agent runtimes and developer tooling
-          from {siteConfig.location}, and publishing most of it.
+          Founder of Symbiothus. Building agent runtimes and developer tools,
+          and making generative short films from {siteConfig.location}.
         </p>
 
         {siteConfig.available && (

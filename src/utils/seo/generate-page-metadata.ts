@@ -13,7 +13,7 @@ export function generateMetadata(
 ): Metadata {
   const title = props?.title
     ? `${props.title} — ${siteConfig.name}`
-    : `${siteConfig.name} — Full-Stack AI Engineer`;
+    : `${siteConfig.name} — AI Engineer & Generative Filmmaker`;
 
   const description = props?.description ?? siteConfig.description;
 

@@ -2,7 +2,7 @@ import { CertificationsView } from "@/views/certifications";
 
 export const metadata = {
   title: "Certifications",
-  description: "Certifications earned by Asad Jehan Zeb — Anthropic, Google, Coursera, Domestika.",
+  description: "24 Anthropic certificates and an OpenAI Academy certificate earned by Asad Jehan Zeb.",
 };
 
 export default function Certifications() {
